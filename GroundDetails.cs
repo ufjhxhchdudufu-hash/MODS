@@ -13,11 +13,9 @@ namespace GroundDetails {
             try {
                 Harmony harmony = new("ground.details");
                 HarmonyMethod postfix = new(typeof(DetailsPatch), nameof(DetailsPatch.Postfix));
-                int count = 0;
                 MethodInfo target = AccessTools.Method(typeof(GrassBlock), "GenerateTerrainVertices");
                 harmony.Patch(target, postfix: postfix);
-                int count = 1;
-                Log.Information($"GroundDetails: patched {count} methods");
+                Log.Information("GroundDetails: patched");
             }
             catch (Exception e) {
                 Log.Error($"GroundDetails: {e}");
